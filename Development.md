@@ -1,17 +1,4 @@
-# Python development
+* [C/C++ development](C-development)
+* [Python development](Python-development)
 
-## Get version
-```
-import pyfsntfs
-
-pyfsntfs.get_version()
-```
-
-## Also see
-```
-import pyfsntfs
-
-help(pyfsntfs)
-help(pyfsntfs.None)
-```
 

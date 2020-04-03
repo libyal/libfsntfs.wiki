@@ -13,7 +13,7 @@ Or directly packaged with different package managers:
 
 * [Using Debian package tools (DEB)](Building#using-debian-package-tools-deb)
 * [Using RedHat package tools (RPM)](Building#using-redhat-package-tools-rpm)
-* [Using Mac OS X pkgbuild](Building#using-mac-os-x-pkgbuild)
+* [Using macOS pkgbuild](Building#using-macos-pkgbuild)
 * [Using setup.py](Building#using-setuppy)
 
 # Getting the source
@@ -48,7 +48,6 @@ To retrieve the source from the git repository make sure to install:
 * libtoolize
 * pkg-config
 
-
 To download and prepare the source for building run:
 ```
 git clone https://github.com/libyal/libfsntfs.git
@@ -62,14 +61,14 @@ The source from the git repository will not work without synchronizing the libra
 ### Debian/Ubuntu
 On Debian based Linux distributions such as Ubuntu install the following packages:
 ```
-sudo apt install autoconf automake autopoint libtool pkg-config
+sudo apt install git autoconf automake autopoint libtool pkg-config
 ```
 
-### Mac OS X
-On Mac OS X the XCode command line tools no longer provide the autotools you can obtain them e.g. via [MacPorts](https://www.macports.org/).
+### macOS
+On macOS the XCode command line tools no longer provide the autotools you can obtain them e.g. via [MacPorts](https://www.macports.org/).
 Install the following packages:
 ```
-sudo port install autoconf automake gettext libtool pkgconfig
+sudo port install git autoconf automake gettext libtool pkgconfig
 ```
 
 ### Microsoft Visual Studio
@@ -81,14 +80,17 @@ cd libfsntfs\
 .\autogen.ps1
 ```
 
-Check "appveyor.yml" to make sure there are additional PowerShell scripts you need to run.
-
 # Using GNU Compiler Collection (GCC)
 
 Before you build the libfsntfs source code using the GNU Compiler Collection (GCC) you'll need to have compilation and build tools installed.
 
 * On a Linux system make sure you have build-essential (Debian-based) or the Development Tools (RedHat-based) packages installed.
-* On a Mac OS X system make sure you have XCode (with command line tools) or MacPorts (or equivalent) installed.
+* On a macOS system make sure you have XCode (with command line tools) or MacPorts (or equivalent) installed.
+
+If you want to be able to use fsntfsmount, make sure that:
+
+* on a Linux system you have libfuse-dev (Debian-based) or fuse-devel (RedHat-based) installed.
+* on a macOS system, you have OSXFuse (http://osxfuse.github.com/) installed.
 
 To build the libfsntfs source code change into the source directory and run the following commands:
 ```
@@ -131,7 +133,7 @@ To make a static library add --enable-shared=no to configure, .e.g:
 Some distributions provide separate packages for static versions of libraries. Make sure you have a static versions of:
 
 * glibc
-
+* fuse (optional, can be disabled by --with-libfuse=no)
 
 To make static executables add --enable-static-executables=yes to configure, .e.g:
 ```
@@ -144,7 +146,7 @@ To compile the Python-bindings you'll need the Python development files.
 Make sure that on:
 
 * a Linux machine, you have python-dev (Debian-based) or python-devel (RedHat-based) installed.
-* a Mac OS X machine, XCode if you're using a different Python source tree see Mac OS X notes below.
+* a macOS machine, XCode if you're using a different Python source tree see macOS notes below.
 
 Adding --enable-python when running ./configure will enable the Python-bindings to be build.
 ```
@@ -164,7 +166,6 @@ If you want to use Cygwin to build libfsntfs make sure to have the following pac
 * make
 * pkg-config
 
-
 After following the GNU Compiler Collection (GCC) build instructions you should end up with the following DLL:
 ```
 libfsntfs/.libs/cygfsntfs-0.dll
@@ -172,6 +173,7 @@ libfsntfs/.libs/cygfsntfs-0.dll
 And the following executables:
 ```
 fsntfstools/.libs/fsntfsinfo.exe
+fsntfstools/.libs/fsntfsmount.exe
 ```
 
 
@@ -182,45 +184,12 @@ To be able to use the DLL on other systems than the build system you'll also nee
 
 * cygwin1.dll
 
-## Mac OS X
-### Universal binary
-With XCode you can build a Mac OS X universal binary to run on multiple architectures. The supported architectures and exact command differs per version of Mac OS X.
-
-#### Mac OS X 10.4
-E.g. on Mac OS X 10.4 to build an PPC and Intel 32-bit multi binary, run the following commands:
-```
-CFLAGS="-isysroot /Developer/SDKs/MacOSX10.4u.sdk -arch ppc -arch i386" \
-LDFLAGS="-Wl,-syslibroot,/Developer/SDKs/MacOSX10.4u.sdk -arch ppc -arch i386" \
-./configure --disable-dependency-tracking
-make
-make install
-```
-
-#### Mac OS X 10.6
-E.g. on Mac OS X 10.6 to build an Intel 32-bit and 64-bit multi binary, run the following commands:
-```
-CFLAGS="-isysroot /Developer/SDKs/MacOSX10.6.sdk -arch x86_64 -arch i386" \
-LDFLAGS="-Wl,-syslibroot,/Developer/SDKs/MacOSX10.6.sdk -arch x86_64 -arch i386" \
-./configure --disable-dependency-tracking
-make
-make install
-```
-
-#### Mac OS X 10.7
-E.g. on Mac OS X 10.7 to build an Intel 32-bit and 64-bit multi binary, run the following commands:
-```
-CFLAGS="-isysroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX10.7.sdk -arch x86_64 -arch i386" \
-LDFLAGS="-Wl,-syslibroot,/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX10.7.sdk -arch x86_64 -arch i386" \
-./configure --disable-dependency-tracking
-make
-make install
-```
-
+## macOS
 ### libtoolize
 If you find that libtoolize is missing use glibtoolize instead.
 
 ### Python-bindings
-Mac OS X comes with multiple platform specific build Python versions. If you install a different version of Python on Mac OS X make sure that when building and running the Python-bindings you're using the correct version otherwise it will likely result in one of the following errors:
+macOS comes with multiple platform specific build Python versions. If you install a different version of Python on macOS make sure that when building and running the Python-bindings you're using the correct version otherwise it will likely result in one of the following errors:
 ```
 Fatal Python error: Interpreter not initialized (version mismatch?)
 ```
@@ -296,6 +265,7 @@ libfsntfs/.libs/libfsntfs-1.dll
 And the following executables:
 ```
 fsntfstools/.libs/fsntfsinfo.exe
+fsntfstools/.libs/fsntfsmount.exe
 ```
 
 
@@ -377,6 +347,9 @@ Also see the section: Microsoft Visual Studio 2010 express and 64-bit compilatio
 Note that if you want to build libfsntfs from source checked out of git with Visual Studio make sure the autotools are able to make a distribution package of libfsntfs before trying to build it.
 You can create distribution package by running: "make dist".
 
+If you want to be able to use fsntfsmount you'll need Dokan library see the corresponding section below.
+Otherwise ignore or remove the dokan_dll and fsntfsmount Visual Studio project files.
+
 
 ## Verbose and debug output
 To troubleshoot issues or for low-level format analysis libfsntfs supports verbose and debug output.
@@ -391,6 +364,10 @@ Add the following definitions:
 #define HAVE_VERBOSE_OUTPUT     1
 #define HAVE_DEBUG_OUTPUT       1
 ```
+
+## Dokan library
+Get the Dokan from: http://dokan-dev.github.io and install the library and
+driver.
 
 ## Python-bindings
 To compile the pyfsntfs Python-bindings you'll need the Python development files which are part of the Python.org windows installer package.
@@ -449,14 +426,15 @@ To be able to use the DLL on other systems than the build system you'll also nee
 To build a 64-bit version of libfsntfs with Microsoft Visual Studio
 express you'll need at least the 2010 version.
 
-### Microsoft Visual Studio 2010
+### Microsoft Visual Studio express 2010 and later
 First make sure to enabling 64-bit compilation support on Microsoft Visual
-Studio 2010 express. Since this can be a tedious process, some relevant links:
+Studio. For Visual Studio 2010 express this can be a tedious process, some
+relevant links:
 
 * http://msdn.microsoft.com/en-us/library/vstudio/9yb4317s(v=vs.100).aspx
 * http://support.microsoft.com/kb/2519277
 
-If you have set it up correctly the following should work:
+If you have set up Visual Studio correctly the following should work:
 
 Go to:
 ```
@@ -474,24 +452,27 @@ Additionally for every project change:
 Configuration Properties -> General -> Platform Toolset
 ```
 
-Into "Windows7.1SDK"
+Into "Windows7.1SDK" or equivalent.
+
+### msvscpp-convert script
 
 If you've Python installed on your Visual Studio build machine you can try
-running [msvscpp-convert](https://github.com/libyal/libyal/wiki/msvscpp-convert)
+running [msvscpp-convert](https://github.com/libyal/vstools/wiki/msvscpp-convert-script)
 to convert the Visual Studio 2008 solution files to 2010 format and add the x64
-settings for you.
+settings for you with the option `--extend-with-x64`.
 
 ```
-msvscpp-convert.py --to 2010 msvscpp\libcstring.sln
+msvscpp-convert.py --extend-with-x64 --output-format 2010 msvscpp\libfsntfs.sln
 ```
 
 This will create a subdirectory named vs2010 which contains the Visual Studio
 2010 solution files.
+
 # Using Debian package tools (DEB)
 
 To build libfsntfs using the Debian package tools make sure you have the following packages installed:
 ```
-sudo apt-get install build-essential debhelper fakeroot autotools-dev python-all-dev python3-all-dev
+sudo apt install build-essential debhelper fakeroot autotools-dev libfuse-dev python-all-dev python3-all-dev
 ```
 
 If you downloaded the source using git make sure to run ./configure at least once to generate the dpkg packaging files.
@@ -519,7 +500,7 @@ sudo dpkg -i libfsntfs_<version>-1_<arch>.deb
 # Using RedHat package tools (RPM)
 To build libfsntfs using the RedHat package tools make sure you have the following packages installed:
 ```
-yum install rpm-build python-devel python3-devel
+dnf install rpm-build fuse-devel python-devel python3-devel
 ```
 
 To build:
@@ -543,16 +524,18 @@ To install, e.g. the library:
 sudo rpm -ivh libfsntfs-<version>-1.<arch>.rpm
 ```
 
-# Using Mac OS X pkgbuild
-pkgbuild can be used to create a Mac OS X package.
+# Using macOS pkgbuild
+pkgbuild can be used to create a macOS package.
 
 The following instructions show how to build libfsntfs.pkg and libfsntfs.dmg from the command line.
 
 First build libfsntfs:
 ```
-./configure --prefix=/usr --enable-python --with-pyprefix
+./configure --prefix=/usr/local --enable-python --with-pyprefix
 make
 ```
+
+For System Integrity Protection "/usr/local" is used instead of "/usr".
 
 Next install the build files using DESTDIR
 ```
@@ -578,7 +561,7 @@ $PWD/tmp/
 If you are planning to distribute libfsntfs.pkg make sure it contains a copy of LGPL license:
 ```
 mkdir -p $PWD/tmp/usr/share/doc/libfsntfs
-cp AUTHORS COPYING NEWS README $PWD/tmp/usr/share/doc/libfsntfs
+cp AUTHORS COPYING COPYING.LESSER NEWS README $PWD/tmp/usr/share/doc/libfsntfs
 ```
 
 To create the package (directory):

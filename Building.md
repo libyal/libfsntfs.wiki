@@ -140,6 +140,13 @@ To make static executables add --enable-static-executables=yes to configure, .e.
 ./configure --enable-static-executables=yes
 ```
 
+Check if the executables can be run.
+
+Disable multi-thread support with `--enable-multi-threading-support=no` if you get an error similar to:
+```
+libcthreads_read_write_lock_grab_for_write: unable to lock read/write lock for write with error: Deadlock condition detected.
+```
+
 ## Python-bindings
 To compile the Python-bindings you'll need the Python development files.
 
@@ -472,7 +479,7 @@ This will create a subdirectory named vs2010 which contains the Visual Studio
 
 To build libfsntfs using the Debian package tools make sure you have the following packages installed:
 ```
-sudo apt install build-essential debhelper fakeroot autotools-dev libfuse-dev python-all-dev python3-all-dev
+sudo apt install build-essential debhelper fakeroot autotools-dev libfuse-dev python-dev python-setuptools python3-dev python3-setuptools
 ```
 
 If you downloaded the source using git make sure to run ./configure at least once to generate the dpkg packaging files.

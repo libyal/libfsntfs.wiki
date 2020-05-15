@@ -10,29 +10,19 @@ There is support for the following back-ends:
 To build fsntfsmount see [Building](https://github.com/libyal/libfsntfs/wiki/Building).
 
 # Mounting
-To mount a NTFS volume you can either:
-
-* mount it directly from a device file;
-* mount it directly our of a RAW storage media image at a certain offset.
-
-To mount directly from a device file:
+To mount the NTFS volume:
 ```
-fsntfsmount /dev/sda2 /mnt/fuse
+fsntfsmount image.dmg /mnt/fuse
 ```
 
-To mount directly our of a RAW storage media image at a certain offset:
+To mount the NTFS volume at a certain offset:
 ```
-fsntfsmount -o 524288 image.raw /mnt/fuse
-```
-
-Note that fsntfsmount takes an offset in bytes if you're copying the output from mmls multiply by the sector size:
-```
-fsntfsmount -o $(( 1024 * 512 )) image.raw /mnt/fuse
+fsntfsmount -o 20480 image.dmg /mnt/fuse
 ```
 
-This will expose a file system contained in the NTFS volume.
+This will expose file entries contained in the NTFS volume.
 ```
-/mnt/fuse/fsntfs1
+/mnt/fuse/$AttrDef
 ```
 
 If you get the error:
@@ -43,36 +33,8 @@ No sub system to mount FSNTFS.
 That means fuse was not detected when building the fsntfstools, check if you have fuse-dev installed and if ./configure is able to detect it.
 The last part of the ./configure output shows you this in an overview.
 
-If your operating system supports loop devices, such as Linux, mount can be used
-to mount the device file as a loop device:
-```
-mount -o loop,ro /mnt/fuse/fsntfs1 /mnt/file_system
-```
-
-On Mac OS hdiutil can be used to mount the device file:
-```
-hdiutil attach -imagekey diskimage-class=CRawDiskImage -nomount /mnt/fuse/fsntfs1
-```
-
-## Obtaining the volume offset
-There are several ways to obtain the volume offset.
-
-* Linux fdisk
-* mmls of the [SleuthKit](http://www.sleuthkit.org)
-
-### Linux fdisk
-On Linux you can run fdisk with the list option (-l):
-```
-sudo fdisk -l /dev/sda
-```
-
-Or directly on a partitioned RAW storage media image file:
-```
-fdisk -l image.raw
-```
-
 ## Why is /mnt/fuse not accessible as root
-By default fuse prevents root access to the mount point when a NTFS volume is mounted.
+By default fuse prevents root access to the mount point when a NTFS container is mounted.
 To enable this functionality first check the fuse documentation.
 
 Make sure the fuse configuration file:
@@ -87,20 +49,7 @@ user_allow_other
 
 Pass "allow_root" to the fuse sub system using the fsntfsmount -X option:
 ```
-fsntfsmount -X allow_root image.raw /mnt/fuse
-```
-
-## Windows
-To mount a NTFS volume on Windows:
-```
-fsntfsmount -o 524288 image.raw x:
-```
-
-At the moment the fsntfsmount keeps a hold on the console.
-
-This will expose a file system contained in the NTFS volume.
-```
-X:\FSNTFS1
+fsntfsmount -X allow_root image.dmg /mnt/fuse
 ```
 
 # Unmounting

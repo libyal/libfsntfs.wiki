@@ -15,6 +15,7 @@ There are also multiple test profiles:
 * fsntfsinfo
 * fsntfsinfo_fs
 * fsntfsinfo_mft
+* fsntfsinfo_usn
 
 
 These test profiles are used by one or more tests.

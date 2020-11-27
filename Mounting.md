@@ -12,12 +12,12 @@ To build fsntfsmount see [Building](https://github.com/libyal/libfsntfs/wiki/Bui
 # Mounting
 To mount the NTFS volume:
 ```
-fsntfsmount image.dmg /mnt/fuse
+fsntfsmount image.raw /mnt/fuse
 ```
 
 To mount the NTFS volume at a certain offset:
 ```
-fsntfsmount -o 20480 image.dmg /mnt/fuse
+fsntfsmount -o 20480 image.raw /mnt/fuse
 ```
 
 This will expose file entries contained in the NTFS volume.
@@ -49,7 +49,7 @@ user_allow_other
 
 Pass "allow_root" to the fuse sub system using the fsntfsmount -X option:
 ```
-fsntfsmount -X allow_root image.dmg /mnt/fuse
+fsntfsmount -X allow_root image.raw /mnt/fuse
 ```
 
 # Unmounting

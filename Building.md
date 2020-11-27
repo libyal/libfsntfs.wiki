@@ -504,6 +504,17 @@ To install, e.g. the library:
 sudo dpkg -i libfsntfs_<version>-1_<arch>.deb
 ```
 
+## Troubleshooting
+
+```
+dpkg-source: error: can't build with source format '3.0 (quilt)': no upstream tarball' found at ../libfsntfs-<version>.orig.tar.{bz2,gz,lzma,xz}
+```
+
+This means dpkg-buildpackage cannot find the source distribution package. Make sure it is provided as:
+```
+../libfsntfs-<version>.orig.tar.gz
+```
+
 # Using RedHat package tools (RPM)
 To build libfsntfs using the RedHat package tools make sure you have the following packages installed:
 ```

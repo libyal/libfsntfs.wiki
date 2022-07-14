@@ -33,6 +33,23 @@ No sub system to mount FSNTFS.
 That means fuse was not detected when building the fsntfstools, check if you have fuse-dev installed and if ./configure is able to detect it.
 The last part of the ./configure output shows you this in an overview.
 
+## Obtaining the volume offset
+There are several ways to obtain the volume offset.
+
+* Linux fdisk
+* mmls of the [SleuthKit](http://www.sleuthkit.org)
+
+### Linux fdisk
+On Linux you can run fdisk with the list option (-l):
+```
+sudo fdisk -l /dev/sda
+```
+
+Or directly on a partitioned RAW storage media image file:
+```
+fdisk -l image.raw
+```
+
 ## Why is /mnt/fuse not accessible as root
 By default fuse prevents root access to the mount point when a NTFS container is mounted.
 To enable this functionality first check the fuse documentation.

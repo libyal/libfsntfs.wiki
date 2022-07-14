@@ -7,8 +7,8 @@ Project information:
 
 Read-only supported NTFS formats:
 
-* version 3.0
-* version 3.1
+* NTFS version 3.0
+* NTFS version 3.1
 
 Supported NTFS format features:
 
@@ -18,6 +18,8 @@ Supported NTFS format features:
 
 Unsupported NTFS format features:
 
+* NTFS version 1.0
+* NTFS version 1.1
 * NTFS version 1.2
 * Encrypted File System (EFS)
 
@@ -25,5 +27,5 @@ For more information see:
 
 * [How to build from source](https://github.com/libyal/libfsntfs/wiki/Building)
 * [Downloads](https://github.com/libyal/libfsntfs/releases)
-* [Documentation](https://github.com/libyal/libfsntfs/tree/master/documentation)
+* [Documentation](https://github.com/libyal/libfsntfs/tree/main/documentation)
 

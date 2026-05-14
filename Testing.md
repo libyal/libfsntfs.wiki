@@ -13,6 +13,8 @@ There are also multiple test profiles:
 * libfsntfs
 * pyfsntfs
 * fsntfsinfo
+* fsntfsinfo_bodyfile_fs
+* fsntfsinfo_bodyfile_mft
 * fsntfsinfo_fs
 * fsntfsinfo_mft
 * fsntfsinfo_usn

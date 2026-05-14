@@ -1,5 +1,5 @@
 # Introduction
-To mount a Windows New Technology File System (NTFS) volume you can use fsntfsmount.
+To mount a New Technology File System (NTFS) volume you can use fsntfsmount.
 
 There is support for the following back-ends:
 
@@ -10,19 +10,29 @@ There is support for the following back-ends:
 To build fsntfsmount see [Building](https://github.com/libyal/libfsntfs/wiki/Building).
 
 # Mounting
-To mount the NTFS volume:
+To mount a NTFS volume you can either:
+
+* mount it directly from a device file;
+* mount it directly our of a RAW storage media image at a certain offset.
+
+To mount directly from a device file:
 ```
-fsntfsmount image.raw /mnt/fuse
+fsntfsmount /dev/sda2 /mnt/fuse
 ```
 
-To mount the NTFS volume at a certain offset:
+To mount directly our of a RAW storage media image at a certain offset:
 ```
-fsntfsmount -o 20480 image.raw /mnt/fuse
+fsntfsmount -o 524288 image.raw /mnt/fuse
 ```
 
-This will expose file entries contained in the NTFS volume.
+Note that fsntfsmount takes an offset in bytes if you're copying the output from mmls multiply by the sector size:
 ```
-/mnt/fuse/$AttrDef
+fsntfsmount -o $(( 1024 * 512 )) image.raw /mnt/fuse
+```
+
+This will expose a file system contained in the NTFS volume.
+```
+/mnt/fuse/fsntfs1
 ```
 
 If you get the error:
@@ -51,7 +61,7 @@ fdisk -l image.raw
 ```
 
 ## Why is /mnt/fuse not accessible as root
-By default fuse prevents root access to the mount point when a NTFS container is mounted.
+By default fuse prevents root access to the mount point when a NTFS volume is mounted.
 To enable this functionality first check the fuse documentation.
 
 Make sure the fuse configuration file:
@@ -67,6 +77,19 @@ user_allow_other
 Pass "allow_root" to the fuse sub system using the fsntfsmount -X option:
 ```
 fsntfsmount -X allow_root image.raw /mnt/fuse
+```
+
+## Windows
+To mount a NTFS volume on Windows:
+```
+fsntfsmount -o 524288 image.raw x:
+```
+
+At the moment the fsntfsmount keeps a hold on the console.
+
+This will expose a file system contained in the NTFS volume.
+```
+X:\FSNTFS1
 ```
 
 # Unmounting

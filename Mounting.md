@@ -32,7 +32,7 @@ fsntfsmount -o $(( 1024 * 512 )) image.raw /mnt/fuse
 
 This will expose a file system contained in the NTFS volume.
 ```
-/mnt/fuse/fsntfs1
+/mnt/fuse/config.sys
 ```
 
 If you get the error:
@@ -89,7 +89,7 @@ At the moment the fsntfsmount keeps a hold on the console.
 
 This will expose a file system contained in the NTFS volume.
 ```
-X:\FSNTFS1
+X:\config.sys
 ```
 
 # Unmounting
